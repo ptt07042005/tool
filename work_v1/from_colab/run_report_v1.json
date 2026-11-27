@@ -1,0 +1,240 @@
+{
+ "classes": [
+  "Car",
+  "Bus",
+  "Truck",
+  "Other vehicle",
+  "Motorcycle",
+  "Motorcyclist",
+  "Bicycle",
+  "Cyclist",
+  "Pedestrian",
+  "Sign",
+  "Traffic light"
+ ],
+ "created_at": "2026-11-27T06:36:36+00:00",
+ "dataset": {
+  "counts": {
+   "train": {
+    "images": 1390,
+    "instances": 8988
+   },
+   "val": {
+    "images": 77,
+    "instances": 560
+   }
+  },
+  "duplicates": {
+   "exact_groups": 0,
+   "leak_exact": 0,
+   "leak_near": 0,
+   "near_pairs": 6
+  },
+  "imbalance_ratio": 28.29591836734694,
+  "per_class": {
+   "Bicycle": {
+    "tiny": 0,
+    "train_images": 107,
+    "train_instances": 210,
+    "val_images": 1,
+    "val_instances": 1
+   },
+   "Bus": {
+    "tiny": 0,
+    "train_images": 232,
+    "train_instances": 328,
+    "val_images": 20,
+    "val_instances": 26
+   },
+   "Car": {
+    "tiny": 1,
+    "train_images": 900,
+    "train_instances": 2773,
+    "val_images": 54,
+    "val_instances": 154
+   },
+   "Cyclist": {
+    "tiny": 0,
+    "train_images": 76,
+    "train_instances": 98,
+    "val_images": 0,
+    "val_instances": 0
+   },
+   "Motorcycle": {
+    "tiny": 0,
+    "train_images": 176,
+    "train_instances": 317,
+    "val_images": 27,
+    "val_instances": 55
+   },
+   "Motorcyclist": {
+    "tiny": 0,
+    "train_images": 229,
+    "train_instances": 443,
+    "val_images": 38,
+    "val_instances": 104
+   },
+   "Other vehicle": {
+    "tiny": 0,
+    "train_images": 159,
+    "train_instances": 194,
+    "val_images": 16,
+    "val_instances": 16
+   },
+   "Pedestrian": {
+    "tiny": 0,
+    "train_images": 648,
+    "train_instances": 2643,
+    "val_images": 39,
+    "val_instances": 85
+   },
+   "Sign": {
+    "tiny": 0,
+    "train_images": 396,
+    "train_instances": 661,
+    "val_images": 39,
+    "val_instances": 48
+   },
+   "Traffic light": {
+    "tiny": 0,
+    "train_images": 179,
+    "train_instances": 486,
+    "val_images": 10,
+    "val_instances": 14
+   },
+   "Truck": {
+    "tiny": 0,
+    "train_images": 487,
+    "train_instances": 835,
+    "val_images": 42,
+    "val_instances": 57
+   }
+  },
+  "sha256": "a6e02de3a2e953d9b5348213587741c7ba190bfff6dd21650632a647c5022e7d",
+  "split_mode": "có sẵn (thư mục train/val trong dữ liệu)",
+  "warnings": [
+   "Ít ví dụ trong train (< 100 đối tượng): Cyclist (98)",
+   "Tập val có < 10 đối tượng ở các lớp: Bicycle (1), Cyclist (0). AP của các lớp này trên val rất nhiễu (một vài vật thể đổi điểm nhiều).",
+   "1 đối tượng có diện tích < 64 px ở thang 640: hệ thống chấm BỎ QUA vật thể nhỏ như vậy. Chúng không làm tăng điểm; nếu nhiều thì xem lại quy tắc nhãn (không gán vật quá nhỏ).",
+   "58 đa giác không hợp lệ (xem danh sách bên dưới); sửa hoặc xóa trước khi huấn luyện.",
+   "6 cặp ảnh GẦN GIỐNG nhau (perceptual hash, khoảng cách <= 2); có thể là các khung hình liền nhau của một video."
+  ]
+ },
+ "environment": {
+  "in_colab": true,
+  "packages": {
+   "numpy": "2.4.6",
+   "onnx": "1.23.2",
+   "onnxruntime": "1.32.0",
+   "onnxslim": "0.1.99",
+   "python": "3.13.16",
+   "torch": "2.14.1+cu130",
+   "torchvision": "0.29.1+cu130",
+   "ultralytics": "8.4.214"
+  },
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16"
+ },
+ "export_args": {
+  "batch": 1,
+  "dynamic": false,
+  "format": "onnx",
+  "imgsz": 640,
+  "opset": 17,
+  "simplify": true
+ },
+ "model": {
+  "architecture": "yolo26n-seg",
+  "content_fingerprint": "7ace0e7c23fd1cb1b3ed19c3ae49d8b1884fcea67e7028dcb7dff457a32ea3a6",
+  "fingerprint": "60244ea7a4ba224aaf9e3031ea3c339554b3e414138bcd0b14077ec734596a97",
+  "nc": 11,
+  "onnx_sha256": "f4ef3aeb696d33e24878ed80e5418e41f52429fb5e6b9eb7ea6be4e03a213efa"
+ },
+ "notebook": {
+  "detscore_version": "0.2.0",
+  "name": "train_and_export",
+  "version": "3.0.0+7880385f"
+ },
+ "params": {
+  "BATCH": 16,
+  "CACHE": false,
+  "CONF_SHOW": 0.25,
+  "DUP_HAMMING_MAX": 2,
+  "EPOCHS": 60,
+  "MAX_IMBALANCE_RATIO": 30,
+  "MIN_TRAIN_INSTANCES": 100,
+  "MODEL_SIZE": "n",
+  "MODEL_WEIGHTS": "yolo26n-seg.pt",
+  "PATIENCE": 20,
+  "REMOVE_LEAKAGE_FROM_TRAIN": true,
+  "SELFCHECK_MAX_IMAGES": 300,
+  "TEAM_ID": 27,
+  "TRAIN_IMGSZ": 640,
+  "VAL_RATIO": 0.2,
+  "WORKERS": 2
+ },
+ "seed": 27,
+ "submission": {
+  "entries": [
+   "model.onnx"
+  ],
+  "zip_bytes": 9659682,
+  "zip_sha256": "58e72ab274dfb8f42ce8c68dac17f06e6d8fe9d92f932ae40923b53ce330118a"
+ },
+ "team_id": 27,
+ "train": {
+  "best_sha256": "0a9b88fa405696387fc7fafb127476f8d99aa2ce1a3075ab0f7c0fa8c8417ade",
+  "best_tensors_sha256": "1e4c5029d62637f0bedc38b938fc5c447485d31f66d77f2008df386a7305c125",
+  "best_weights": "/content/work/runs/train/weights/best.pt",
+  "device": "0",
+  "gpu": "Tesla T4",
+  "train_args": {
+   "batch": 16,
+   "cache": false,
+   "close_mosaic": 10,
+   "copy_paste": 0.15,
+   "cos_lr": true,
+   "data": "/content/work/dataset/data.yaml",
+   "deterministic": true,
+   "device": "0",
+   "epochs": 60,
+   "exist_ok": true,
+   "fliplr": 0.5,
+   "hsv_h": 0.015,
+   "hsv_s": 0.7,
+   "hsv_v": 0.4,
+   "imgsz": 640,
+   "lr0": 0.002,
+   "mixup": 0.05,
+   "mosaic": 1.0,
+   "name": "train",
+   "optimizer": "AdamW",
+   "patience": 20,
+   "plots": true,
+   "scale": 0.5,
+   "seed": 27,
+   "translate": 0.1,
+   "workers": 2
+  }
+ },
+ "val_estimate": {
+  "latency_ms_p50": 229.3328749997272,
+  "map50": 0.3846441352288185,
+  "map50_95": 0.24958587649074687,
+  "n_images": 77,
+  "note": "tính trên val của đội bằng bộ chấm nhúng, không phải điểm trên bộ test ẩn",
+  "per_class_ap": {
+   "Bicycle": 0.0,
+   "Bus": 0.5240532882463066,
+   "Car": 0.34698748754048153,
+   "Motorcycle": 0.1639471434815893,
+   "Motorcyclist": 0.4808713651999481,
+   "Other vehicle": 0.07220603640442809,
+   "Pedestrian": 0.18262319484441605,
+   "Sign": 0.08460294361422073,
+   "Traffic light": 0.08094059405940594,
+   "Truck": 0.5596267115166722
+  },
+  "score_x100": 24.958587649074687
+ }
+}

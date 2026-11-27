@@ -1,0 +1,19 @@
+# --- Model weights & submissions (NEVER push to Git!) ---
+*.pt
+*.pth
+*.onnx
+*.ckpt
+submission*.zip
+
+# --- Large raw / processed dataset archives & image folders ---
+*.zip
+work_v1/vn_clean_images/
+starter/sample_data/
+starter/sample_data_rf/
+
+# --- Python / OS noise ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

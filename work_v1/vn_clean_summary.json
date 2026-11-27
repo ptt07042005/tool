@@ -1,0 +1,19 @@
+{
+  "source_url": "https://universe.roboflow.com/phan-ky-dat/vietnam-traffic-vehicle-detectio/dataset/1",
+  "license": "CC BY 4.0",
+  "original_images": 756,
+  "kept_train": 443,
+  "kept_val": 77,
+  "kept_total": 520,
+  "dropped_breakdown": {
+    "junk_prefix_test01": 29,
+    "near_dup_train": 131,
+    "junk_prefix_train03": 9,
+    "junk_prefix_train04": 5,
+    "junk_prefix_train05": 7,
+    "junk_prefix_train06": 6,
+    "junk_vov_mc_pip": 7,
+    "near_dup_val": 42
+  },
+  "zip_mb": 40.38
+}

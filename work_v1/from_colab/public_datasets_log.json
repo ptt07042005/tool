@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Vietnam Traffic Vehicle Detectio v1 (images only, cleaned & cropped, re-labeled 11 classes)",
+    "url": "https://universe.roboflow.com/phan-ky-dat/vietnam-traffic-vehicle-detectio/dataset/1",
+    "license": "CC BY 4.0",
+    "images_used": 520,
+    "split": "train=443, val=77 (Golden VN Val)",
+    "mapping": "Re-labeled from scratch into 11 classes via Teacher Ensemble (yolo26x-seg + yoloe-26l-seg) + multi-rider merger + non-overlap resolver"
+  },
+  {
+    "name": "COCO 2017 (val2017 traffic subset)",
+    "url": "https://cocodataset.org/",
+    "license": "CC BY 4.0",
+    "images_used": 947,
+    "split": "train only (0 images in val)",
+    "mapping": "car->0, bus->1, truck->2, motorcycle+person->5 (Motorcyclist) else 4, bicycle+person->7 (Cyclist) else 6, person->8, stop_sign+YOLOE_sign->9, traffic_light->10, YOLOE_other_vehicle->3"
+  }
+]
